@@ -1,0 +1,80 @@
+//
+//  SettingViewController.swift
+//  TamagochiStory
+//
+//  Created by 박현진 on 8/22/25.
+//
+
+import UIKit
+import SnapKit
+import RxSwift
+import RxCocoa
+
+class SettingViewController: UIViewController {
+
+    let tableView = {
+        let tableView = UITableView()
+        tableView.keyboardDismissMode = .onDrag
+        tableView.register(SettingTableViewCell.self, forCellReuseIdentifier: SettingTableViewCell.identifier)
+        return tableView
+    }()
+    
+    let disposeBag = DisposeBag()
+    
+    let settingList = ["내 이름 설정하기", "다마고치 변경하기", "데이터 초기화"]
+    lazy var items = BehaviorSubject(value: settingList)
+    
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = .white
+        configure()
+        bind()
+    }
+    
+    func bind() {
+                
+        items
+            .bind(to: tableView.rx.items) { (tableView, row, element) in
+                
+                let cell = tableView.dequeueReusableCell(withIdentifier: SettingTableViewCell.identifier) as! SettingTableViewCell
+                cell.settingListNameLabel.text = element
+                cell.rightSideButton.rx.tap
+                    .filter { element == self.settingList[0] }
+                    .bind(with: self) { owner, _ in
+                        print("\(element) 버튼 클릭")
+                        let vc = NameViewController()
+                        owner.navigationController?.pushViewController(vc, animated: true)
+                    }
+                    .disposed(by: cell.disposeBag)
+                
+                cell.rightSideButton.rx.tap
+                    .filter { element == self.settingList[1] }
+                    .bind(with: self) { owner, _ in
+                        print("\(element) 버튼 클릭")
+                        let vc = SelectingTamagochiViewController()
+                        owner.navigationController?.pushViewController(vc, animated: true)
+                    }
+                    .disposed(by: cell.disposeBag)
+                
+                cell.rightSideButton.rx.tap
+                    .filter { element == self.settingList[2] }
+                    .bind(with: self) { owner, _ in
+                        print("\(element) 버튼 클릭")
+                        
+                      
+                    }
+                    .disposed(by: cell.disposeBag)
+                
+                return cell
+            }
+            .disposed(by: disposeBag)
+    }
+
+    private func configure() {
+        view.addSubview(tableView)
+        tableView.snp.makeConstraints {
+            $0.edges.equalTo(view.safeAreaLayoutGuide)
+        }
+
+    }
+}
