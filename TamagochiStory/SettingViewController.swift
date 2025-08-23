@@ -12,7 +12,7 @@ import RxCocoa
 
 class SettingViewController: UIViewController {
 
-    let tableView = {
+    let settingListTableview = {
         let tableView = UITableView()
         tableView.keyboardDismissMode = .onDrag
         tableView.register(SettingTableViewCell.self, forCellReuseIdentifier: SettingTableViewCell.identifier)
@@ -32,20 +32,13 @@ class SettingViewController: UIViewController {
         view.backgroundColor = .white
         configure()
         bind()
-    }
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        print(#function)
-        if let name = UserDefaults.standard.string(forKey: NameViewModel.userdefaultsKey) {
-            nameBowl = name
-        }
-//        tableView.reloadData()
+        
     }
     
     func bind() {
                  
         items
-            .bind(to: tableView.rx.items) { (tableView, row, element) in
+            .bind(to: settingListTableview.rx.items) { (tableView, row, element) in
                 
                 let cell = tableView.dequeueReusableCell(withIdentifier: SettingTableViewCell.identifier) as! SettingTableViewCell
                 cell.settingListNameLabel.text = element
@@ -62,7 +55,7 @@ class SettingViewController: UIViewController {
                     .filter { element == self.settingList[0] }
                     .bind(with: self) { owner, _ in
                         print("\(element) 버튼 클릭")
-                        
+                      
                         let vc = NameViewController()
                         owner.navigationController?.pushViewController(vc, animated: true)
                     }
@@ -92,8 +85,8 @@ class SettingViewController: UIViewController {
     }
 
     private func configure() {
-        view.addSubview(tableView)
-        tableView.snp.makeConstraints {
+        view.addSubview(settingListTableview)
+        settingListTableview.snp.makeConstraints {
             $0.edges.equalTo(view.safeAreaLayoutGuide)
         }
 
