@@ -74,7 +74,7 @@ class SettingTableViewCell: UITableViewCell {
             $0.centerY.equalTo(appIconImageView)
             $0.trailing.equalToSuperview().inset(20)
             $0.height.equalTo(20)
-            $0.width.equalTo(30)
+            $0.width.equalTo(60)
         }
     }
 }

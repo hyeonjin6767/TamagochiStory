@@ -37,6 +37,7 @@ class NameViewController: UIViewController {
     }
     
     private let disposeBag = DisposeBag()
+    let viewModel = NameViewModel()
 
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -46,20 +47,48 @@ class NameViewController: UIViewController {
         configureLayout()
         bind()
         
+        if let nickname = UserDefaults.standard.string(forKey: NameViewModel.userdefaultsKey) {
+            print("저장된 이름 있음 : ", nickname)
+        }
     }
     
     func bind() {
         
+        // 둘 중 어떤것으로 보낼것인가
+//        let a = navigationItem.rightBarButtonItem!.rx.tap
+//        let a = nameTextF.rx.text.orEmpty
+        
+        let input = NameViewModel.Input()
+        let output = viewModel.transform(input: input)
+        
+        
         navigationItem.rightBarButtonItem!.rx.tap
             .bind(with: self) { owner, _ in
                 print("이름 저장 버튼 클릭")
-                
+                owner.viewModel.getNinckname.onNext(owner.nameTextF.text!)
             }
             .disposed(by: disposeBag)
         
         
+        output.nicknameOK
+            .bind(with: self) { owner, check in
+                print("nicknameOK : ", check)
+                if check {
+                    UserDefaults.standard.set(owner.nameTextF.text!, forKey: NameViewModel.userdefaultsKey)
+                    owner.showAlert(title: "", message: "대장 이름이 저장되었습니다", ok: "확인")
+                }
+            }
+            .disposed(by: disposeBag)
         
-        
+        output.nicknameNotOK
+            .bind(with: self) { owner, check in
+                print("nicknameNotOK : ", check)
+                if check {
+                    owner.showAlert(title: "", message: "대장 이름은 2글자 이상 6글자 이하까지 가능합니다.", ok: "다시 입력")
+                }
+            }
+            .disposed(by: disposeBag)
+
         
     }
     

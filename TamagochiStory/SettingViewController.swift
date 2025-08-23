@@ -24,24 +24,45 @@ class SettingViewController: UIViewController {
     let settingList = ["내 이름 설정하기", "다마고치 변경하기", "데이터 초기화"]
     lazy var items = BehaviorSubject(value: settingList)
     
+    var nameBowl = ""
+
     override func viewDidLoad() {
         super.viewDidLoad()
+        print(#function)
         view.backgroundColor = .white
         configure()
         bind()
     }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        print(#function)
+        if let name = UserDefaults.standard.string(forKey: NameViewModel.userdefaultsKey) {
+            nameBowl = name
+        }
+//        tableView.reloadData()
+    }
     
     func bind() {
-                
+                 
         items
             .bind(to: tableView.rx.items) { (tableView, row, element) in
                 
                 let cell = tableView.dequeueReusableCell(withIdentifier: SettingTableViewCell.identifier) as! SettingTableViewCell
                 cell.settingListNameLabel.text = element
+                
+                if element == self.settingList[0] {
+                    if let nickname = UserDefaults.standard.string(forKey: NameViewModel.userdefaultsKey) {
+                        cell.rightSideButton.setTitle(nickname, for: .normal)
+                    } else {
+                        cell.rightSideButton.setTitle(self.nameBowl, for: .normal)
+                    }
+                }
+                
                 cell.rightSideButton.rx.tap
                     .filter { element == self.settingList[0] }
                     .bind(with: self) { owner, _ in
                         print("\(element) 버튼 클릭")
+                        
                         let vc = NameViewController()
                         owner.navigationController?.pushViewController(vc, animated: true)
                     }
