@@ -35,6 +35,15 @@ class SettingViewController: UIViewController {
         
     }
     
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+//        nameBowl = ""
+//        settingListTableview.reloadData()
+        if let name = UserDefaults.standard.string(forKey: NameViewModel.userdefaultsKey) {
+            nameBowl = name
+        }
+    }
+    
     func bind() {
                  
         items
@@ -55,7 +64,7 @@ class SettingViewController: UIViewController {
                     .filter { element == self.settingList[0] }
                     .bind(with: self) { owner, _ in
                         print("\(element) 버튼 클릭")
-                      
+                        
                         let vc = NameViewController()
                         owner.navigationController?.pushViewController(vc, animated: true)
                     }
@@ -65,7 +74,7 @@ class SettingViewController: UIViewController {
                     .filter { element == self.settingList[1] }
                     .bind(with: self) { owner, _ in
                         print("\(element) 버튼 클릭")
-                        let vc = SelectingTamagochiViewController()
+                        let vc = MainViewController()
                         owner.navigationController?.pushViewController(vc, animated: true)
                     }
                     .disposed(by: cell.disposeBag)

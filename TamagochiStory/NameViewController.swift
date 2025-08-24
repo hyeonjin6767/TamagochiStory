@@ -18,18 +18,17 @@ class NameViewController: UIViewController {
         textfield.borderStyle = .none
         let borderRice = CALayer()
         borderRice.frame = CGRect(x: 0, y: textfield.frame.size.height-1, width: textfield.frame.width, height: 1)
-        borderRice.backgroundColor = UIColor.systemGray.cgColor
-        borderRice.backgroundColor = UIColor.systemGray.cgColor
+        borderRice.backgroundColor = UIColor.gray.cgColor
         textfield.layer.addSublayer(borderRice)
         textfield.textAlignment = .left
         return textfield
     }()
     
-    let conditionLabel = {
-        let label = UILabel()
-        label.backgroundColor = .lightGray
-        return label
-    }()
+//    let conditionLabel = {
+//        let label = UILabel()
+//        label.backgroundColor = .lightGray
+//        return label
+//    }()
     
     let rightButton = {
         let button = UIBarButtonItem(title: "저장", style: .plain, target: nil, action: nil)
@@ -47,6 +46,10 @@ class NameViewController: UIViewController {
         configureLayout()
         bind()
         
+       
+    }
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
         if let nickname = UserDefaults.standard.string(forKey: NameViewModel.userdefaultsKey) {
             print("저장된 이름 있음 : ", nickname)
         }
@@ -54,13 +57,11 @@ class NameViewController: UIViewController {
     
     func bind() {
         
-        // 둘 중 어떤것으로 보낼것인가
 //        let a = navigationItem.rightBarButtonItem!.rx.tap
 //        let a = nameTextF.rx.text.orEmpty
         
         let input = NameViewModel.Input()
         let output = viewModel.transform(input: input)
-        
         
         navigationItem.rightBarButtonItem!.rx.tap
             .bind(with: self) { owner, _ in
@@ -68,7 +69,6 @@ class NameViewController: UIViewController {
                 owner.viewModel.getNinckname.onNext(owner.nameTextF.text!)
             }
             .disposed(by: disposeBag)
-        
         
         output.nicknameOK
             .bind(with: self) { owner, check in
@@ -88,23 +88,21 @@ class NameViewController: UIViewController {
                 }
             }
             .disposed(by: disposeBag)
-
         
     }
     
-
     func configureLayout() {
         
         view.addSubview(nameTextF)
-        view.addSubview(conditionLabel)
+//        view.addSubview(conditionLabel)
         
         nameTextF.snp.makeConstraints { make in
             make.horizontalEdges.top.equalTo(view.safeAreaLayoutGuide).inset(10)
         }
-        conditionLabel.snp.makeConstraints { make in
-            make.horizontalEdges.equalTo(view.safeAreaLayoutGuide).inset(10)
-            make.top.equalTo(nameTextF.snp.bottom).offset(5)
-            make.height.equalTo(20)
-        }
+//        conditionLabel.snp.makeConstraints { make in
+//            make.horizontalEdges.equalTo(view.safeAreaLayoutGuide).inset(10)
+//            make.top.equalTo(nameTextF.snp.bottom).offset(5)
+//            make.height.equalTo(20)
+//        }
     }
 }

@@ -74,10 +74,13 @@ class MainViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = UIColor(named: "Tamagotchi")
-        navigationItem.title = "대장님의 다마고치"
         navigationItem.rightBarButtonItem = settingButton()
         configure()
         bind()
+        
+        if let name = UserDefaults.standard.string(forKey: NameViewModel.userdefaultsKey) {
+            navigationItem.title = "\(name)님의 다마고치"
+        }
         
         Observable.combineLatest(
             riceCountTextF.rx.controlEvent(.editingDidEndOnExit),
@@ -88,19 +91,27 @@ class MainViewController: UIViewController {
         }
         .disposed(by: disposeBag)
         
-//        if let check = UserDefaults.standard.integer(forKey: "rice") {
-//            riceResult = check
-//        }
+         //첫사용자 테스트용
+        UserDefaults.standard.removeObject(forKey: "rice")
+        UserDefaults.standard.removeObject(forKey: "water")
+        UserDefaults.standard.removeObject(forKey: "level")
+        
+        if let rice = UserDefaults.standard.value(forKey: "rice"),
+           let water = UserDefaults.standard.value(forKey: "water"),
+           let level = UserDefaults.standard.value(forKey: "level") {
+            print("뷰컨에서 저장된 값 확인 -- ", rice, water, level)
+            levelResult = level as! Int
+            riceResult = rice as! Int
+            waterResult = water as! Int
+            resultLabel.text = "LV\(levelResult) * 밥알 \(riceResult)개 * 물방울 \(waterResult)개"
+        }
         
     }
     
     func bind() {
         
-       
-
         let input = MainViewModel.Input()
         let output = viewModel.transform(input: input)
-        
         
         riceButton.rx.tap
             .bind(with: self) { owner, count in
@@ -122,23 +133,21 @@ class MainViewController: UIViewController {
         output.riceCheck
             .bind(with: self) { owner, result in
                 if result == "" {
-                    owner.showAlert(title: "밥은 한번에 99개까지 먹을 수 있습니다", message: "", ok: "다시 입력")
+                    owner.showAlert(title: "", message: "밥은 한번에 99개까지 먹을 수 있습니다", ok: "확인")
                 } else {
                     owner.riceResult = Int(result) ?? 0
                     UserDefaults.standard.set(owner.riceResult, forKey: "rice")
-//                    owner.resultLabel.text = "LV\(levelResult) * 밥알 \(result)개 * 물방울 \(waterResult)개"
                 }
             }
             .disposed(by: disposeBag)
         
         output.waterCheck
             .bind(with: self) { owner, result in
-                if result == ""{
-                    owner.showAlert(title: "물은 한번에 49개까지 마실 수 있습니다", message: "", ok: "다시 입력")
+                if result == "" {
+                    owner.showAlert(title: "", message: "물은 한번에 49개까지 마실 수 있습니다", ok: "확인")
                 } else {
                     owner.waterResult = Int(result) ?? 0
                     UserDefaults.standard.set(owner.waterResult, forKey: "water")
-//                    owner.resultLabel.text = "LV\(levelResult) * 밥알 \(riceResult)개 * 물방울 \(result)개"
                 }
             }
             .disposed(by: disposeBag)
@@ -146,11 +155,19 @@ class MainViewController: UIViewController {
         output.levelCheck
             .bind(with: self) { owner, result in
                 owner.levelResult = result
-//                owner.resultLabel.text = "LV\(levelResult) * 밥알 \(riceResult)개 * 물방울 \(result)개"
+                UserDefaults.standard.set(owner.levelResult, forKey: "level")
             }
             .disposed(by: disposeBag)
         
         resultLabel.text = "LV\(levelResult) * 밥알 \(riceResult)개 * 물방울 \(waterResult)개"
+        
+        settingButton().rx.tap
+            .bind(with: self) { owner, _ in
+                print("세팅버튼 눌림")
+                let vc = SettingViewController()
+                owner.navigationController?.pushViewController(vc, animated: true)
+            }
+            .disposed(by: disposeBag)
 
     }
     

@@ -38,7 +38,6 @@ class SettingTableViewCell: UITableViewCell {
         print(#function)
         
         disposeBag = DisposeBag()
-        
     }
     
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
@@ -46,6 +45,8 @@ class SettingTableViewCell: UITableViewCell {
         
         self.selectionStyle = .none
         configure()
+        
+      
     }
     
     required init?(coder: NSCoder) {
