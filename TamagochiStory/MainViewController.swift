@@ -70,6 +70,7 @@ class MainViewController: UIViewController {
     var levelResult = 0
     var riceResult = 0
     var waterResult = 0
+    let randomImage = ["","","",]
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -80,6 +81,10 @@ class MainViewController: UIViewController {
         
         if let name = UserDefaults.standard.string(forKey: NameViewModel.userdefaultsKey) {
             navigationItem.title = "\(name)님의 다마고치"
+        }
+        if let image = UserDefaults.standard.string(forKey: "image") {
+            print("저장된 이미지 확인 : ", image)
+            storyShowImageView.image = UIImage(named: image)
         }
         
         Observable.combineLatest(
@@ -92,9 +97,11 @@ class MainViewController: UIViewController {
         .disposed(by: disposeBag)
         
          //첫사용자 테스트용
-        UserDefaults.standard.removeObject(forKey: "rice")
-        UserDefaults.standard.removeObject(forKey: "water")
-        UserDefaults.standard.removeObject(forKey: "level")
+//        UserDefaults.standard.removeObject(forKey: "rice")
+//        UserDefaults.standard.removeObject(forKey: "water")
+//        UserDefaults.standard.removeObject(forKey: "level")
+//        UserDefaults.standard.removeObject(forKey: "image")
+
         
         if let rice = UserDefaults.standard.value(forKey: "rice"),
            let water = UserDefaults.standard.value(forKey: "water"),
@@ -118,7 +125,12 @@ class MainViewController: UIViewController {
                 print("밥먹기 버튼 눌림")
                 owner.viewModel.getRiceNum.onNext(owner.riceCountTextF.text!)
                 owner.resultLabel.text = "LV\(owner.levelResult) * 밥알 \(owner.riceResult)개 * 물방울 \(owner.waterResult)개"
-
+                if owner.levelResult == 10 {
+                    owner.levelResult = 9
+                }
+                print("랜덤이미지 체크 : 1-\(owner.levelResult)")
+                owner.storyShowImageView.image = UIImage(named: "1-\(owner.levelResult)")
+                UserDefaults.standard.set("1-\(owner.levelResult)", forKey: "image")
             }
             .disposed(by: disposeBag)
         
@@ -127,6 +139,13 @@ class MainViewController: UIViewController {
                 print("물먹기 버튼 눌림")
                 owner.viewModel.getWaterNum.onNext(owner.waterCountTextF.text!)
                 owner.resultLabel.text = "LV\(owner.levelResult) * 밥알 \(owner.riceResult)개 * 물방울 \(owner.waterResult)개"
+                if owner.levelResult == 10 {
+                    owner.levelResult = 9
+                }
+                print("랜덤이미지 체크 : 1-\(owner.levelResult)")
+                owner.storyShowImageView.image = UIImage(named: "1-\(owner.levelResult)")
+                UserDefaults.standard.set("1-\(owner.levelResult)", forKey: "image")
+
             }
             .disposed(by: disposeBag)
         

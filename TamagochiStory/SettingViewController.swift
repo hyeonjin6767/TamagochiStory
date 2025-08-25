@@ -38,10 +38,11 @@ class SettingViewController: UIViewController {
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
 //        nameBowl = ""
-//        settingListTableview.reloadData()
         if let name = UserDefaults.standard.string(forKey: NameViewModel.userdefaultsKey) {
             nameBowl = name
         }
+        settingListTableview.reloadData()
+
     }
     
     func bind() {

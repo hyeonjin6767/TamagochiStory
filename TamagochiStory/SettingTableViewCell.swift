@@ -37,6 +37,7 @@ class SettingTableViewCell: UITableViewCell {
         super.prepareForReuse()
         print(#function)
         
+        rightSideButton.setTitle("", for: .normal) // 셀이 재사용될때 버튼의 타이틀은 재사용되지 않도록 조치!
         disposeBag = DisposeBag()
     }
     
