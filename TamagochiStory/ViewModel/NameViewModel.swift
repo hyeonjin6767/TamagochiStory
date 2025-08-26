@@ -44,6 +44,8 @@ class NameViewModel {
                 let name = try! owner.getNinckname.value()
                 print("닉네임트루 체크 : ", name, check, "저장 가능")
 //                UserDefaults.standard.set(name, forKey: NameViewModel.userdefaultsKey)
+//                print("======getNinckname=====")
+//                print(UserDefaults.standard.string(forKey: NameViewModel.userdefaultsKey))
             }
             .disposed(by: disposeBag)
         

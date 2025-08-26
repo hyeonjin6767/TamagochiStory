@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		C4064DB82E5C7EBD000CE46F /* Alamofire in Frameworks */ = {isa = PBXBuildFile; productRef = C4064DB72E5C7EBD000CE46F /* Alamofire */; };
+		C4064E582E5DD100000CE46F /* Toast in Frameworks */ = {isa = PBXBuildFile; productRef = C4064E572E5DD100000CE46F /* Toast */; };
 		C4DC9EB92E5846E50083AE5B /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = C4DC9EB82E5846E50083AE5B /* SnapKit */; };
 		C4DC9EBC2E5847150083AE5B /* RxCocoa in Frameworks */ = {isa = PBXBuildFile; productRef = C4DC9EBB2E5847150083AE5B /* RxCocoa */; };
 /* End PBXBuildFile section */
@@ -41,6 +43,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C4064E582E5DD100000CE46F /* Toast in Frameworks */,
+				C4064DB82E5C7EBD000CE46F /* Alamofire in Frameworks */,
 				C4DC9EBC2E5847150083AE5B /* RxCocoa in Frameworks */,
 				C4DC9EB92E5846E50083AE5B /* SnapKit in Frameworks */,
 			);
@@ -87,6 +91,8 @@
 			packageProductDependencies = (
 				C4DC9EB82E5846E50083AE5B /* SnapKit */,
 				C4DC9EBB2E5847150083AE5B /* RxCocoa */,
+				C4064DB72E5C7EBD000CE46F /* Alamofire */,
+				C4064E572E5DD100000CE46F /* Toast */,
 			);
 			productName = TamagochiStory;
 			productReference = C4DC9E9F2E5846320083AE5B /* TamagochiStory.app */;
@@ -119,6 +125,8 @@
 			packageReferences = (
 				C4DC9EB72E5846E50083AE5B /* XCRemoteSwiftPackageReference "SnapKit" */,
 				C4DC9EBA2E5847150083AE5B /* XCRemoteSwiftPackageReference "RxSwift" */,
+				C4064DB62E5C7EBD000CE46F /* XCRemoteSwiftPackageReference "Alamofire" */,
+				C4064E562E5DD100000CE46F /* XCRemoteSwiftPackageReference "Toast-Swift" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C4DC9EA02E5846320083AE5B /* Products */;
@@ -358,6 +366,22 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		C4064DB62E5C7EBD000CE46F /* XCRemoteSwiftPackageReference "Alamofire" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/Alamofire/Alamofire.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.10.2;
+			};
+		};
+		C4064E562E5DD100000CE46F /* XCRemoteSwiftPackageReference "Toast-Swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/scalessec/Toast-Swift.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.1.1;
+			};
+		};
 		C4DC9EB72E5846E50083AE5B /* XCRemoteSwiftPackageReference "SnapKit" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/SnapKit/SnapKit.git";
@@ -377,6 +401,16 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		C4064DB72E5C7EBD000CE46F /* Alamofire */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C4064DB62E5C7EBD000CE46F /* XCRemoteSwiftPackageReference "Alamofire" */;
+			productName = Alamofire;
+		};
+		C4064E572E5DD100000CE46F /* Toast */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C4064E562E5DD100000CE46F /* XCRemoteSwiftPackageReference "Toast-Swift" */;
+			productName = Toast;
+		};
 		C4DC9EB82E5846E50083AE5B /* SnapKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = C4DC9EB72E5846E50083AE5B /* XCRemoteSwiftPackageReference "SnapKit" */;

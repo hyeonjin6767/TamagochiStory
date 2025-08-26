@@ -15,7 +15,7 @@ class MainViewController: UIViewController {
     let settingButton = {
         let button = UIBarButtonItem(image: UIImage(systemName: "person.circle"), style: .plain, target: nil, action: nil)
         return button
-    }
+    }()
     let bubbleImageView = {
         let imageview = UIImageView()
         imageview.backgroundColor = .clear
@@ -75,7 +75,7 @@ class MainViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = UIColor(named: "Tamagotchi")
-        navigationItem.rightBarButtonItem = settingButton()
+        navigationItem.rightBarButtonItem = settingButton
         configure()
         bind()
         
@@ -85,6 +85,8 @@ class MainViewController: UIViewController {
         if let image = UserDefaults.standard.string(forKey: "image") {
             print("저장된 이미지 확인 : ", image)
             storyShowImageView.image = UIImage(named: image)
+        } else {
+            storyShowImageView.image = UIImage(named: "1-1")
         }
         
         Observable.combineLatest(
@@ -97,6 +99,7 @@ class MainViewController: UIViewController {
         .disposed(by: disposeBag)
         
          //첫사용자 테스트용
+//        UserDefaults.standard.removeObject(forKey: NameViewModel.userdefaultsKey)
 //        UserDefaults.standard.removeObject(forKey: "rice")
 //        UserDefaults.standard.removeObject(forKey: "water")
 //        UserDefaults.standard.removeObject(forKey: "level")
@@ -180,7 +183,7 @@ class MainViewController: UIViewController {
         
         resultLabel.text = "LV\(levelResult) * 밥알 \(riceResult)개 * 물방울 \(waterResult)개"
         
-        settingButton().rx.tap
+        settingButton.rx.tap
             .bind(with: self) { owner, _ in
                 print("세팅버튼 눌림")
                 let vc = SettingViewController()

@@ -40,6 +40,7 @@ class SettingViewController: UIViewController {
 //        nameBowl = ""
         if let name = UserDefaults.standard.string(forKey: NameViewModel.userdefaultsKey) {
             nameBowl = name
+            print(" 설정화면에서 이름 저장 확인 : ",nameBowl)
         }
         settingListTableview.reloadData()
 

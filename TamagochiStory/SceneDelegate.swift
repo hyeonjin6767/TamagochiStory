@@ -14,12 +14,23 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
        
+        
         guard let scene = (scene as? UIWindowScene) else { return }
         window = UIWindow(windowScene: scene)
         
-        let rootViewController = UINavigationController(rootViewController: SettingViewController())
-         
-        window?.rootViewController = rootViewController
+        let tabBarController = UITabBarController()
+        let lottoVC = LottoViewController()
+        lottoVC.tabBarItem = UITabBarItem(title: "", image: UIImage(systemName: "heart"), tag: 0)
+        let movieVC = MovieViewController()
+        movieVC.tabBarItem = UITabBarItem(title: "", image: UIImage(systemName: "heart"), tag: 1)
+        let setVC = MainViewController()
+        setVC.tabBarItem = UITabBarItem(title: "", image: UIImage(systemName: "heart"), tag: 2)
+        
+        tabBarController.viewControllers = [movieVC, lottoVC, setVC]
+        tabBarController.tabBar.tintColor = .black
+        tabBarController.tabBar.unselectedItemTintColor = .lightGray
+        
+        window?.rootViewController = UINavigationController(rootViewController: tabBarController)
         window?.makeKeyAndVisible()
         
     }

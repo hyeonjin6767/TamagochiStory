@@ -12,19 +12,16 @@ import RxCocoa
 class MainViewModel {
     
     struct Input {
-        /*
-        0. UserDefaults는 뷰모델에서는 왜 저장이 안될까
-        1. 바인드안에 이프문 사용가능?
-        2. 강제 형변환 남발
-        3. BehaviorRelay를 사용했더니 value값이 안넘어옴?
-        */
+       
     }
-    
+//    let getRiceNum: PublishSubject<String> = PublishSubject()
+
     let getRiceNum: BehaviorSubject<String> = BehaviorSubject(value: "")
     let getWaterNum: BehaviorSubject<String> = BehaviorSubject(value: "")
 
     var riceCount = 0
     var waterCount = 0
+    var count = 0
     
     struct Output {
         
@@ -43,7 +40,7 @@ class MainViewModel {
         
         let riceResult = PublishSubject<String>()
         let waterResult = PublishRelay<String>()
-        let levelResult = BehaviorSubject(value: 0)
+        let levelResult = BehaviorSubject(value: 1)
         
         if let rice = UserDefaults.standard.value(forKey: "rice"),
            let water = UserDefaults.standard.value(forKey: "water"),
@@ -52,12 +49,13 @@ class MainViewModel {
             riceCount = rice as! Int
             waterCount = water as! Int
         }
-        
+
         getRiceNum
             .map{ (Int($0) ?? 0) < 50 }
             .bind(with: self) { owner, rice in
                 if rice {
                     var num = try! owner.getRiceNum.value()
+                    print("처음 실행시 확인용 : ", owner.riceCount)
                     if num == "" {
                         num = "1"
                     }
@@ -67,26 +65,28 @@ class MainViewModel {
                 } else {
                     riceResult.onNext("")
                 }
+                owner.count += 1
             }
             .disposed(by: disposeBag)
         
         getWaterNum
-            .map{ (Int($0) ?? 0) < 100 }
-            .bind(with: self) { owner, water in
-                if water {
-                    var num = try! owner.getWaterNum.value()
-                    if num == "" {
-                        num = "1"
-                    }
-                    owner.waterCount += (Int(num) ?? 0)
-                    waterResult.accept(String(owner.waterCount))
-                    print("전달된 물방울 갯수 : ", num, "쌓이고 있는 물방울 갯수 : ", owner.waterCount)
-                } else {
-                    waterResult.accept("")
-                }
-            }
-            .disposed(by: disposeBag)
+                  .map { (Int($0) ?? 0) < 100 }
+                  .bind(with: self) { owner, water in
+                      if water {
+                          var num = try! owner.getWaterNum.value()
+                          if num == "" {
+                              num = "1"
+                          }
+                          owner.waterCount += (Int(num) ?? 0)
+                          waterResult.accept(String(owner.waterCount))
+                          print("전달된 물방울 갯수 : ", num, "쌓이고 있는 물방울 갯수 : ", owner.waterCount)
+                      } else {
+                          waterResult.accept("")
+                      }
+                  }
+                  .disposed(by: disposeBag)
         
+       
         Observable
             .combineLatest(getRiceNum, getWaterNum)
             .map{ ((Int($0) ?? 0) < 50) && ((Int($1) ?? 0) < 100) }

@@ -50,8 +50,8 @@ class NameViewController: UIViewController {
     }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        if let nickname = UserDefaults.standard.string(forKey: NameViewModel.userdefaultsKey) {
-            print("저장된 이름 있음 : ", nickname)
+        if let nickname = UserDefaults.standard.value(forKey: NameViewModel.userdefaultsKey) {
+            print("저장된 이름 있음 : ", nickname as! String)
         }
     }
     
@@ -74,7 +74,7 @@ class NameViewController: UIViewController {
             .bind(with: self) { owner, check in
                 print("nicknameOK : ", check)
                 if check {
-                    UserDefaults.standard.set(owner.nameTextF.text!, forKey: NameViewModel.userdefaultsKey)
+//                    UserDefaults.standard.set(owner.nameTextF.text!, forKey: NameViewModel.userdefaultsKey)
                     owner.showAlert(title: "", message: "대장 이름이 저장되었습니다", ok: "확인")
                 }
             }
